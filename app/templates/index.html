@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Heart Disease Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>🫀Heart Disease Prediction</h2>
+    <form action="/predict" method="post">
+
+      <label>Age:
+        <span class="tooltip">?
+          <span class="tooltiptext">In years (e.g., 45)</span>
+        </span>
+      </label>
+      <input type="number" name="age" step="any" required value="{{ age | default('') }}">
+
+      <label>Gender:</label>
+      <div class="radio-group">
+        <label><input type="radio" name="sex" value="Male" required {% if sex=='Male' %}checked{% endif %}> 👨 Male</label>
+        <label><input type="radio" name="sex" value="Female" {% if sex=='Female' %}checked{% endif %}> 👩 Female</label>
+      </div>
+
+      <label>Blood Pressure:
+        <span class="tooltip">?
+          <span class="tooltiptext">Measured in mmHg (e.g., 120)</span>
+        </span>
+      </label>
+      <input type="number" name="bp" step="any" required value="{{ bp | default('') }}">
+
+      <label>Cholesterol Level:
+        <span class="tooltip">?
+          <span class="tooltiptext">mg/dL (e.g., 200)</span>
+        </span>
+      </label>
+      <input type="number" name="chol" step="any" required value="{{ chol | default('') }}">
+
+      <label>Chest Pain Type:
+        <span class="tooltip">?
+          <span class="tooltiptext">
+            ASY → Asymptomatic (no chest pain)<br>
+            ATA → Atypical Angina (unusual chest pain)<br>
+            NAP → Non-Anginal Pain (not related to heart)<br>
+            TA → Typical Angina (classic chest pain due to reduced blood flow)
+          </span>
+        </span>
+      </label>
+      <div class="radio-group">
+        <label><input type="radio" name="cpt" value="ASY" required {% if cpt=='ASY' %}checked{% endif %}>ASY (Asymptomatic)</label>
+        <label><input type="radio" name="cpt" value="ATA" {% if cpt=='ATA' %}checked{% endif %}>ATA (Atypical Angina)</label>
+        <label><input type="radio" name="cpt" value="NAP" {% if cpt=='NAP' %}checked{% endif %}>NAP (Non-Anginal Pain)</label>
+        <label><input type="radio" name="cpt" value="TA" {% if cpt=='TA' %}checked{% endif %}>TA (Typical Angina)</label>
+      </div>
+
+      <label>ExerciseAngina:
+        <span class="tooltip">?
+          <span class="tooltiptext">Do you feel chest pain during exercise</span>
+        </span>
+      </label>
+      <div class="radio-group">
+        <label><input type="radio" name="ea" value="Yes" required {% if ea=='Yes' %}checked{% endif %}> ✅ Yes</label>
+        <label><input type="radio" name="ea" value="No" {% if ea=='No' %}checked{% endif %}> ❌ No</label>
+      </div>
+
+      <label>Fasting Blood Sugar:
+        <span class="tooltip">?
+          <span class="tooltiptext">Yes → FBS > 120 mg/dL (high fasting blood sugar)<br>
+            No → FBS ≤ 120 mg/dL (normal or low)</span>
+        </span>
+      </label>
+      <div class="radio-group">
+        <label><input type="radio" name="fbs" value="Yes" required {% if fbs=='Yes' %}checked{% endif %}> ✅ Yes</label>
+        <label><input type="radio" name="fbs" value="No" {% if fbs=='No' %}checked{% endif %}> ❌ No</label>
+      </div>
+
+      <label>Resting ECG:
+        <span class="tooltip">?
+          <span class="tooltiptext">
+            Normal -> (no signs of heart issues)<br>
+            ST-T wave abnormality -> (possible reduced blood flow)<br>
+            Left ventricular hypertrophy -> (thickened heart muscle)
+          </span>
+        </span>
+      </label>
+      <div class="radio-group">
+        <label><input type="radio" name="recg" value="normal" required {% if recg=='normal' %}checked{% endif %}>Normal</label>
+        <label><input type="radio" name="recg" value="sta" {% if recg=='sta' %}checked{% endif %}>ST-T abnormality</label>
+        <label><input type="radio" name="recg" value="lvh" {% if recg=='lvh' %}checked{% endif %}>Left ventricular hypertrophy</label>
+      </div>
+
+      <label>Max Heart Rate:</label>
+      <input type="number" name="mhr" step="any" required value="{{ mhr | default('') }}">
+
+      <label for="oldpeak">Oldpeak:
+        <span class="tooltip">?
+          <span class="tooltiptext">
+            Amount of ST depression on ECG during exercise compared to rest.<br>
+            0.0 = No change (normal)<br>
+            Higher numbers (e.g., 2.0) may indicate heart disease risk
+          </span>
+        </span>
+      </label>
+      <input type="number" step="0.1" name="oldpeak" required value="{{ oldpeak | default('') }}">
+
+      <label>ST Slope:
+        <span class="tooltip">?
+          <span class="tooltiptext">
+            Up = Upsloping (usually normal)<br>
+            Flat = Flat slope (possible heart issue)<br>
+            Down = Downsloping (more likely heart disease)
+          </span>
+        </span>
+      </label>
+      <div class="radio-group">
+        <label><input type="radio" name="sts" value="Up" required {% if sts=='Up' %}checked{% endif %}>Up</label>
+        <label><input type="radio" name="sts" value="Flat" {% if sts=='Flat' %}checked{% endif %}>Flat</label>
+        <label><input type="radio" name="sts" value="Down" {% if restscg=='Down' %}checked{% endif %}>Down</label>
+      </div>
+
+      <input type="submit" value="Predict">
+
+      
+
+    </form>
+
+    {% if prediction_text %}
+      <div class="result">
+        <pre>{{ prediction_text }}</pre>
+      </div>
+
+      <form action="/" method="get">
+        <input type="submit" value="New Prediction">
+      </form>
+    {% endif %}
+  </div>
+</body>
+</html>
