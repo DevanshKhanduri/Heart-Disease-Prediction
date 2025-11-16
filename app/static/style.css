@@ -28,7 +28,8 @@ body {
     font-size: 15px;
   }
   
-  input[type="number"] {
+  input[type="number"],
+  input[type="text"] {
     width: 40%;
     padding: 12px;
     border: 1px solid #ccc;
@@ -39,7 +40,8 @@ body {
     -moz-appearance: textfield;
   }
   
-  input[type="number"]:focus {
+  input[type="number"]:focus,
+  input[type="text"]:focus {
     border-color: #007BFF;
     outline: none;
   }
@@ -134,4 +136,42 @@ body {
   .radio-group input[type="radio"] {
     margin-right: 5px;
   }
-  
+
+button {
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  padding: 10px;
+  width: 30%;
+  border-radius: 8px;
+  font-size: 15px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+input[type="email"] {
+  width: 40%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border 0.3s;
+}
+
+input[type="email"]:focus {
+  border-color: #007BFF;
+  outline: none;
+}
+
+.status-msg {
+  margin-top: 10px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  text-align: center;
+}

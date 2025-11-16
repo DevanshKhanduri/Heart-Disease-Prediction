@@ -10,6 +10,8 @@ A Flask-based web application that predicts the risk of heart disease using a tr
 - Predicts **Heart Disease presence** based on user input.
 - Shows **estimated risk level** (Low, Moderate, High).
 - Provides **health advice** based on inputs (e.g., blood pressure, cholesterol, ST depression).
+- Generates a **downloadable PDF report** containing prediction results and advice.
+- Allows users to **send the report via email** directly from the app.
 - Retains form inputs after prediction for easy editing.
 - Clean, user-friendly web interface.
 - Modular structure with **utils.py** for reusable functions.
@@ -50,6 +52,10 @@ HEART DISEASE PREDICTION PROJECT/
 │   └── train_model.ipynb                 # Notebook for training, evaluating, and saving the model
 │
 ├── venv/                                 # Virtual environment directory for dependency isolation
+│
+├── .env                                  # Stores secrets (email, password, API keys)
+│
+├── .gitignore                            # Tells Git what to ignore
 │
 ├── README.md                             # Project description, setup instructions, usage guide
 ├── requirements.txt                      # Complete list of required Python packages
@@ -98,7 +104,7 @@ pip install -r requirements.txt
 1. Run the Flask app:
 
 ```bash
-python app.py
+python app/app.py
 ```
 
 2. Open your browser and go to:
@@ -127,6 +133,12 @@ http://127.0.0.1:5000/
 - Estimated Risk Level (probability)
 - Personalized advice
 
+5. After viewing your prediction:
+
+- Click Download PDF to save your prediction results and advice as a PDF file.
+- Enter your email address in the provided field.
+- Click Send Report to receive the prediction results and advice directly in your email inbox.
+
 ---
 
 ## **How It Works**
@@ -136,6 +148,8 @@ http://127.0.0.1:5000/
 - The model predicts **disease presence** and outputs **probability**.  
 - The probability is translated into a **risk level** (Low, Moderate, High).  
 - Additional **advice** is given based on blood pressure, cholesterol, and ST depression (Oldpeak).
+- After the prediction, the app allows you to **download a PDF report**, which includes.  
+- You can also **send the report to your email** directly from the app.
 
 ---
 
@@ -169,8 +183,7 @@ Advice:
 
 - Add **feature importance visualization**.  
 - Deploy the app online (Heroku, Render, Railway).  
-- Enable **user login** to save past predictions.  
-- Generate **PDF reports** of predictions.  
+- Enable **user login** to save past predictions.
 - Compare **different models** (Logistic Regression, XGBoost) for better accuracy.
 
 ---

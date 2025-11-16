@@ -29,11 +29,11 @@ def one_hot_sts(sts):
 def generate_advice(bp, chol, oldpeak):
     advice = []
     if bp > 140:
-        advice.append("⚠️ High blood pressure detected: Monitor regularly.")
+        advice.append("!! High blood pressure detected: Monitor regularly.")
     if chol > 200:
-        advice.append("⚠️ High cholesterol: Consider diet modifications.")
+        advice.append("!! High cholesterol: Consider diet modifications.")
     if oldpeak > 2:
-        advice.append("⚠️ ST depression indicates possible heart stress: Consult your doctor.")
+        advice.append("!! ST depression indicates possible heart stress: Consult your doctor.")
     return advice
 
 def risk_level(prob):

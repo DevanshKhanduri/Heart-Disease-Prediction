@@ -10,6 +10,9 @@
     <h2>🫀Heart Disease Prediction</h2>
     <form action="/predict" method="post">
 
+      <label>Name:</label>
+      <input type="text" id="name" name="name" required value="{{ name | default('') }}">
+
       <label>Age:
         <span class="tooltip">?
           <span class="tooltiptext">In years (e.g., 45)</span>
@@ -130,10 +133,78 @@
         <pre>{{ prediction_text }}</pre>
       </div>
 
+      <!-- Download & Email Actions -->
+      <div class="actions">
+        <!-- Download PDF -->
+        <form action="/download_pdf" method="post" target="_blank">
+          <input type="hidden" name="name" value="{{ name }}">
+          <input type="hidden" name="age" value="{{ age }}">
+          <input type="hidden" name="sex" value="{{ sex }}">
+          <input type="hidden" name="bp" value="{{ bp }}">
+          <input type="hidden" name="chol" value="{{ chol }}">
+          <input type="hidden" name="fbs" value="{{ fbs }}">
+          <input type="hidden" name="recg" value="{{ recg }}">
+          <input type="hidden" name="mhr" value="{{ mhr }}">
+          <input type="hidden" name="oldpeak" value="{{ oldpeak }}">
+          <input type="hidden" name="sts" value="{{ sts }}">
+          <input type="hidden" name="ea" value="{{ ea }}">
+          <input type="hidden" name="prediction_text" value="{{ prediction_text }}">
+          <input type="hidden" name="risk_text" value="{{ risk_text }}">
+
+          <button type="submit">⬇️ Download PDF</button>
+        </form>
+
+        <!-- Send Email -->
+        <form id="emailForm">
+          <input type="email" name="email" placeholder="Enter email address" required>
+
+          <input type="hidden" name="name" value="{{ name }}">
+          <input type="hidden" name="age" value="{{ age }}">
+          <input type="hidden" name="sex" value="{{ sex }}">
+          <input type="hidden" name="bp" value="{{ bp }}">
+          <input type="hidden" name="chol" value="{{ chol }}">
+          <input type="hidden" name="fbs" value="{{ fbs }}">
+          <input type="hidden" name="recg" value="{{ recg }}">
+          <input type="hidden" name="mhr" value="{{ mhr }}">
+          <input type="hidden" name="oldpeak" value="{{ oldpeak }}">
+          <input type="hidden" name="sts" value="{{ sts }}">
+          <input type="hidden" name="ea" value="{{ ea }}">
+          <input type="hidden" name="prediction_text" value="{{ prediction_text }}">
+
+          <button type="submit">📧 Send Report</button>
+        </form>
+
+        <!-- Message shown below -->
+        <p id="emailStatus" class="status-msg"></p>
+      </div>
+
       <form action="/" method="get">
         <input type="submit" value="New Prediction">
       </form>
     {% endif %}
   </div>
+
+  <script>
+    document.getElementById('emailForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+    
+      const form = e.target;
+      const formData = new FormData(form);
+      const status = document.getElementById('emailStatus');
+    
+      status.textContent = "⏳ Sending report...";
+      status.style.color = "#555";
+    
+      const response = await fetch('/send_email', {
+        method: 'POST',
+        body: formData
+      });
+    
+      const result = await response.json();
+      status.textContent = result.message;
+      status.style.color = result.success ? "green" : "red";
+    });
+  </script>
+
 </body>
 </html>

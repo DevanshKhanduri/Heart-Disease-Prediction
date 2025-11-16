@@ -1,0 +1,15 @@
+# Ignore environment variables file
+.env
+
+# Ignore virtual environment
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Model files (optional — only ignore if you don't want to push them)
+# app/model.pkl
